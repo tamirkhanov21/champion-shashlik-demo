@@ -8,7 +8,7 @@ const kgPrice=id=>{const v=P[id].v.find(v=>v.l==='1 кг');return v?v.p:P[id].v[
 /* ---------- toast ---------- */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 /* ---------- categories ---------- */
-const cats=[{id:'sets',t:'Сеты и банкеты'},...D.sections.map(s=>({id:s.id,t:s.t})),{id:'box',t:'Бокс'},{id:'delivery',t:'Доставка'}];
+const cats=[{id:'sets',t:'Сеты и банкеты'},...D.sections.map(s=>({id:s.id,t:s.t})),{id:'box',t:'Бокс'},{id:'delivery',t:'Доставка'},{id:'trust',t:'Отзывы'},{id:'find',t:'Как нас найти'}];
 $('#catsIn').innerHTML=cats.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.t)}</a>`).join('');
 /* ---------- product cards ---------- */
 const servTxt=v=>v.s?`≈ ${v.s} перс.<sup>*</sup>`:'1 порция';
@@ -22,7 +22,7 @@ function card(p,i){
  <div class="buy"><span class="price" data-pr>${rub(v.p)}</span><button class="add" data-add="${p.id}">＋ В корзину</button></div></div></article>`;
 }
 function metaHtml(v){return v.raw?`<span>Сырой вес: <i>${esc(v.l)}</i></span><span>Готовый: <span class="uz">уточнить</span></span><span>${servTxt(v)}</span>`:`<span>Вес/объём: <i>${esc(v.l)}</i></span>`}
-$('#menu').innerHTML=D.sections.map(s=>{const ps=D.products.filter(p=>p.sec===s.id);return `<section class="blk" id="${s.id}"><div class="wrap"><div class="sh rv"><span class="eyebrow">${ps.length} позиций</span><h2>${esc(s.t)}</h2><div class="rule"></div>${s.s?`<p>${esc(s.s)}</p>`:''}</div><div class="grid${['garnish','home','georgia','fast','drinks','marinade','armenia','uzbek'].includes(s.id)?' compact':''}">${ps.map(card).join('')}</div>${['mangal-meat','mangal-bird','marinade'].includes(s.id)?'<p class="foot-note">* Ориентир: 250 г сырого мяса на человека. Цена — за сырой вес, как на действующем сайте; выход готового мяса уточняется у шефа.</p>':''}</div></section>`}).join('');
+$('#menu').innerHTML=D.sections.map(s=>{const ps=D.products.filter(p=>p.sec===s.id);return `<section class="blk" id="${s.id}"><div class="wrap"><div class="sh rv"><span class="eyebrow">${ps.length} позиций</span><h2>${esc(s.t)}</h2><div class="rule"></div>${s.s?`<p>${esc(s.s)}</p>`:''}</div><div class="grid${['garnish','home','georgia','shaurma','drinks','marinade','armenia','uzbek'].includes(s.id)?' compact':''}">${ps.map(card).join('')}</div>${['mangal-meat','mangal-bird','fish','marinade'].includes(s.id)?'<p class="foot-note">* Ориентир: 250 г сырого мяса на человека. Цена — за сырой вес, как на действующем сайте; выход готового мяса уточняется у шефа.</p>':''}</div></section>`}).join('');
 /* ---------- sets ---------- */
 const setImg={'Обед чемпиона':'shashlyik-iz-svininyi-sheykalopatka','Кавказский ужин на двоих':'lyulya-kebab-iz-baraninyi','Армянский стол':'dolma','Грузинский стол':'khinkali-5-sht','Узбекский стол':'plov-tashkentskiy','Компания на 5':'shashlyik-iz-kurinogo-bedra','Праздник на 10':'shashlyik-iz-baraninyi-koreyka','Банкет на 20':null};
 const SETS=D.sets.map((s,i)=>({id:'set'+i,n:s.name,p:s.price,full:s.full,who:s.who,cu:s.cuisine,items:s.items,img:setImg[s.name]?P[setImg[s.name]].img:'img/box_concept.webp',box:!setImg[s.name]}));
@@ -96,7 +96,7 @@ function openSheet(id){
    <table class="spec"><tr><td>Состав</td><td>${p.d&&p.d!==p.n?'см. описание':'<span class="uz">уточнить</span>'}</td></tr>
    <tr><td>${v.raw?'Сырой вес':'Вес / объём'}</td><td>${esc(v.l)}</td></tr>${v.raw?`<tr><td>Готовый вес</td><td><span class="uz">уточнить</span></td></tr><tr><td>Порций</td><td>≈ ${v.s} (по 250 г сырого)</td></tr>`:''}<tr><td>Калорийность</td><td><span class="uz">уточнить</span></td></tr></table>
    <div class="buy" style="gap:12px"><span class="price">${rub(v.p*q)}</span><div style="display:flex;gap:8px"><div class="qty"><button data-q="-1">−</button><span>${q}</span><button data-q="1">+</button></div><button class="add" data-sadd>В корзину</button></div></div>
-   ${['mangal-meat','mangal-bird','marinade','armenia','georgia','uzbek'].includes(p.sec)?`<div><div class="eyebrow" style="margin:6px 0 10px">Добавить к мясу</div><div class="ups">${UPS.filter(u=>u!==id).map(u=>`<div class="up"><div class="ph"><img class="ld" loading="lazy" src="${P[u].img}" alt=""></div><div class="t">${esc(P[u].n)}<div class="pp"><span class="gold">${rub(P[u].v[0].p)}</span><button class="plus" data-up="${u}" aria-label="Добавить">+</button></div></div></div>`).join('')}</div></div>`:''}
+   ${['mangal-meat','mangal-bird','fish','marinade','armenia','georgia','uzbek'].includes(p.sec)?`<div><div class="eyebrow" style="margin:6px 0 10px">Добавить к мясу</div><div class="ups">${UPS.filter(u=>u!==id).map(u=>`<div class="up"><div class="ph"><img class="ld" loading="lazy" src="${P[u].img}" alt=""></div><div class="t">${esc(P[u].n)}<div class="pp"><span class="gold">${rub(P[u].v[0].p)}</span><button class="plus" data-up="${u}" aria-label="Добавить">+</button></div></div></div>`).join('')}</div></div>`:''}
    <div><div class="eyebrow" style="margin:6px 0 10px">Взять сетом выгоднее</div><div class="ups">${SETS.slice(1,4).map(x=>`<div class="up" data-open2="${x.id}"><div class="ph"><img class="ld" loading="lazy" src="${x.img}" alt=""></div><div class="t">${esc(x.n)}<div class="pp"><span class="gold">${rub(x.p)}</span></div></div></div>`).join('')}</div></div>
    </div></div>`}
   else{sh.innerHTML=`<div class="grab"></div><button class="x" data-x aria-label="Закрыть">×</button><div class="pd"><div class="bigph"><img src="${s.img}" alt="${esc(s.n)}" ${s.box?'style="object-fit:cover;mix-blend-mode:normal"':''}></div><div class="pdb"><span class="eyebrow">${esc(s.cu)} · ${esc(s.who)}</span><h3>${esc(s.n)}</h3>
@@ -120,41 +120,86 @@ const FMT={'Классика':[['shashlyik-iz-svininyi-sheykalopatka',.4],['shas
  'Кавказ премиум':[['shashlyik-iz-baraninyi-koreyka',.35],['lyulya-kebab-iz-baraninyi',.25],['shashlyik-iz-svininyi-sheykalopatka',.25],['semga',.15]],
  'Птица и рыба':[['shashlyik-iz-kurinogo-bedra',.4],['shashlyik-iz-kurinoy-grudki',.3],['shashlyik-iz-indeyki-file',.15],['semga',.15]]};
 const APP={'Лёгкий · 300 г':.3,'Стандарт · 400 г':.4,'Сытный · 500 г':.5};
+const SN={'shashlyik-iz-svininyi-sheykalopatka':'Свиная шейка','shashlyik-iz-kurinogo-bedra':'Куриное бедро','lyulya-kebab-iz-baraninyi':'Люля-кебаб из баранины','shashlyik-iz-baraninyi-koreyka':'Баранья корейка','semga':'Сёмга на мангале','shashlyik-iz-kurinoy-grudki':'Куриная грудка','shashlyik-iz-indeyki-file':'Филе индейки'};
 let cf='Классика',ca='Стандарт · 400 г',cg=1,last=null;
 $('#fmt').innerHTML=Object.keys(FMT).map(k=>`<button class="${k===cf?'on':''}" data-v="${k}">${k}</button>`).join('');
 $('#app').innerHTML=Object.keys(APP).map(k=>`<button class="${k===ca?'on':''}" data-v="${k}">${k}</button>`).join('');
 const segs=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v);calc()};
 segs('#fmt',v=>cf=v);segs('#app',v=>ca=v);segs('#gar',v=>cg=+v);
-const SN={'shashlyik-iz-svininyi-sheykalopatka':'Свиная шейка','shashlyik-iz-kurinogo-bedra':'Куриное бедро','lyulya-kebab-iz-baraninyi':'Люля-кебаб из баранины','shashlyik-iz-baraninyi-koreyka':'Баранья корейка','semga':'Сёмга','shashlyik-iz-kurinoy-grudki':'Куриная грудка','shashlyik-iz-indeyki-file':'Филе индейки'};
+const gs=$('#guests');
+const setG=n=>{gs.value=Math.max(5,Math.min(60,n));calc()};
+$('#gMinus').onclick=()=>setG(+gs.value-1);$('#gPlus').onclick=()=>setG(+gs.value+1);
+$('#presets').onclick=e=>{const b=e.target.closest('button');if(b)setG(+b.dataset.v)};
 const r05=x=>Math.max(.5,Math.round(x*2)/2);
-let prevTot=0;
+const fk=x=>x.toString().replace('.',',');
+const flash=el=>{if(RM)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
 function calc(){
- const n=+$('#guests').value;$('#gN').textContent=n;
- const meat=n*APP[ca],L=[];
- FMT[cf].forEach(([id,sh])=>{const kg=r05(meat*sh);L.push([SN[id]||P[id].n,kg.toString().replace('.',',')+' кг',kg*kgPrice(id)])});
+ const n=+gs.value,meat=n*APP[ca],L=[];
+ FMT[cf].forEach(([id,sh])=>{const kg=r05(meat*sh);L.push({n:SN[id]||P[id].n,q:fk(kg)+' кг',sub:'≈ '+Math.round(kg*4)+' порций по 250 г (сырой вес)',p:kg*kgPrice(id)})});
  if(cg){const kp=Math.ceil(n/3),ov=Math.ceil(n/8),lv=Math.ceil(n/2),sc=Math.ceil(n/3),sl=Math.ceil(n/5);
-  L.push(['Картофель на мангале',kp+' порц.',kp*P['kartofel-na-mangale'].v[0].p],['Овощи гриль',ov+' кг',ov*P['ovoschi-gril'].v[0].p],['Салат «Овощной»',sl+' порц.',sl*P['salat-ovoschnoy'].v[0].p],['Лаваш',lv+' шт',lv*P.lavash.v[0].p],['Соусы',sc+' шт',sc*P['sous-shashlyichnyiy'].v[0].p])}
- const full=L.reduce((a,x)=>a+x[2],0),dp=n>=20?10:n>=10?8:7,tot=Math.round(full*(1-dp/100)/10)*10;
- $('#calcList').innerHTML=L.map(x=>`<li><span>${esc(x[0])} <span class="mut">· ${x[1]}</span></span><span>${rub(x[2])}</span></li>`).join('')+`<li><span class="mut">Сырого мяса всего</span><span>${(Math.round(meat*10)/10).toString().replace('.',',')} кг</span></li>`;
+  L.push({n:'Картофель на мангале',q:kp+' порц.',p:kp*P['kartofel-na-mangale'].v[0].p},{n:'Овощи гриль',q:ov+' кг',p:ov*P['ovoschi-gril'].v[0].p},{n:'Салат «Овощной»',q:sl+' порц.',p:sl*P['salat-ovoschnoy'].v[0].p},{n:'Лаваш',q:lv+' шт',p:lv*P.lavash.v[0].p},{n:'Соусы (шашлычный/чесночный)',q:sc+' шт',p:sc*P['sous-shashlyichnyiy'].v[0].p})}
+ const full=L.reduce((a,x)=>a+x.p,0),dp=n>=20?10:n>=10?8:7,tot=Math.round(full*(1-dp/100)/10)*10;
+ const rawKg=fk(Math.round(L.filter(x=>x.sub).reduce((a,x)=>a+parseFloat(x.q.replace(',','.')),0)*10)/10);
+ $('#gN').textContent=n;$('#sG').textContent=n;$('#rN').textContent=n;$('#bG').textContent=n;
+ $('#sM').textContent=rawKg+' кг';$('#bM').textContent=rawKg+' кг';
+ $('#calcList').innerHTML=L.map(x=>`<li><span class="nm">${esc(x.n)} — <b>${x.q}</b>${x.sub?`<em>${x.sub}</em>`:''}</span><span>${rub(x.p)}</span></li>`).join('');
  $('#cFull').textContent=rub(full);$('#cDiscL').textContent=`Банкетная скидка ${dp}%*`;$('#cDisc').textContent='−'+rub(full-tot);$('#cPer').textContent=rub(tot/n);
- countTo($('#cTot'),prevTot,tot);prevTot=tot;
+ $('#cTot').textContent=rub(tot);$('#sT').textContent=rub(tot);$('#bT').textContent=rub(tot);
+ $('#discHint').textContent=`Скидка банкета: 5–9 гостей — 7%, 10–19 — 8%, от 20 — 10% (предложение). Сейчас: ${dp}%.`;
+ $$('#presets button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
+ [$('#sT'),$('#sM'),$('#sG')].forEach(flash);
  last={n,tot,cf,ca,L};
 }
-function countTo(el,a,b){if(RM||a===b){el.textContent=rub(b);return}const t0=performance.now(),d=450;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=rub(a+(b-a)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-$('#guests').oninput=calc;calc();
-$('#calcAdd').onclick=e=>{addItem({k:'banq|'+last.n+'|'+last.cf+'|'+last.ca,n:`Банкет «${last.cf}» на ${last.n} гостей`,l:last.ca,p:last.tot,q:1,img:P['shashlyik-iz-baraninyi-koreyka'].img},e.currentTarget);done(e.currentTarget)};
+gs.addEventListener('input',calc);calc();
+const calcAddFn=e=>{addItem({k:'banq|'+last.n+'|'+last.cf+'|'+last.ca,n:`Банкет «${last.cf}» на ${last.n} гостей`,l:last.ca,p:last.tot,q:1,img:P['shashlyik-iz-baraninyi-koreyka'].img},e.currentTarget);done(e.currentTarget)};
+$('#calcAdd').onclick=calcAddFn;$('#bAdd').onclick=calcAddFn;
 $('#calcReq').onclick=()=>toast(`Демо: заявка на ${last.n} гостей (${rub(last.tot)}) не отправляется. В рабочей версии уйдёт в Telegram владельцу.`);
-/* ---------- reveal, header, active cat, parallax ---------- */
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;$('#cbar').classList.toggle('on',on);document.body.classList.toggle('calc-on',on)},{threshold:0,rootMargin:'-80px 0px -80px 0px'}).observe($('#calc'));
+/* ---------- exact navigation ---------- */
+const hdr=$('#hdr'),catsEl=$('#cats'),catsIn=$('#catsIn');
+const absTop=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y};
+const tgtOf=id=>{const s=document.getElementById(id);return s&&(s.querySelector(':scope > .wrap > .sh')||s)};
+const offs=()=>hdr.offsetHeight+catsEl.offsetHeight+10;
+const maxY=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
+const tgtY=el=>Math.max(0,Math.min(absTop(el)-offs(),maxY()));
+let curAct=null,navUntil=0,anim=0;
+const chips=$$('.cats a');
+function setActive(id){
+ if(id===curAct)return;curAct=id;
+ let act=null;chips.forEach(x=>{const on=x.dataset.c===id;x.classList.toggle('act',on);if(on)act=x});
+ if(act){const l=act.getBoundingClientRect().left-catsIn.getBoundingClientRect().left+catsIn.scrollLeft-(catsIn.clientWidth-act.offsetWidth)/2;catsIn.scrollTo({left:Math.max(0,l),behavior:RM?'auto':'smooth'})}
+}
+function goTo(id){
+ const el=tgtOf(id);if(!el)return;
+ setActive(id);cancelAnimationFrame(anim);
+ const y0=scrollY,t0=performance.now(),dist=Math.abs(tgtY(el)-y0),dur=RM?0:Math.min(900,300+dist*.04);
+ navUntil=t0+dur+1200;
+ const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);scrollTo(0,y0+(tgtY(el)-y0)*e);if(k<1)anim=requestAnimationFrame(step);else settle(el,0)};
+ anim=requestAnimationFrame(step);
+}
+function settle(el,n){const y=tgtY(el);if(Math.abs(y-scrollY)>1)scrollTo(0,y);if(n<8)setTimeout(()=>{if(performance.now()<navUntil)settle(el,n+1)},150)}
+['touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>{cancelAnimationFrame(anim);navUntil=0},{passive:true}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id){e.preventDefault();return}if(!document.getElementById(id))return;e.preventDefault();
+ if(a.closest('#items')||a.hasAttribute('data-close')){closeAll();setTimeout(()=>goTo(id),50)}else goTo(id)});
+function trackActive(){
+ if(performance.now()<navUntil)return;
+ let cur=cats[0].id;const y=scrollY+offs()+6;
+ for(const c of cats){const el=tgtOf(c.id);if(el&&absTop(el)<=y)cur=c.id}
+ if(scrollY>=maxY()-4)cur=cats[cats.length-1].id;
+ setActive(cur);
+}
+/* ---------- reveal, header, parallax ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
 $$('.rv').forEach(el=>io.observe(el));
-const secIds=cats.map(c=>c.id);
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=$(`.cats a[data-c="${e.target.id}"]`);if(!a)return;$$('.cats a').forEach(x=>x.classList.toggle('act',x===a));a.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})}}),{rootMargin:'-40% 0px -55% 0px'});
-secIds.forEach(id=>{const el=document.getElementById(id);el&&so.observe(el)});
-const hdr=$('#hdr'),plate=$('#plate'),boxIm=$('#boxIm');let tk=0;
-function onScroll(){tk=0;const y=scrollY;hdr.classList.toggle('sc',y>30);
+const plate=$('#plate'),boxIm=$('#boxIm');let tk=0;
+function onScroll(){tk=0;const y=scrollY;hdr.classList.toggle('sc',y>30);trackActive();
  if(!RM){if(y<innerHeight*1.2)plate.style.transform=`translate3d(0,${y*.18}px,0) rotate(${y*.02}deg)`;
   const r=boxIm.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)boxIm.style.transform=`translate3d(0,${(r.top-innerHeight/2)*-.05}px,0)`}}
 addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* ---------- map ---------- */
+(function(){const fr=$('#mapfr'),box=$('#mapbox');let ld=0;const load=()=>{if(!ld){ld=1;fr.src=fr.dataset.src}};
+ new IntersectionObserver(e=>{if(e[0].isIntersecting)load()},{rootMargin:'400px'}).observe(box);
+ $('#mapOn').onclick=()=>box.classList.add('live')})();
 /* ---------- embers ---------- */
 (function(){const c=$('#embers');if(RM||!c.getContext)return;const x=c.getContext('2d');let W,H,ps=[],run=true,dpr=Math.min(2,devicePixelRatio||1);
  const N=innerWidth<700?34:60;
